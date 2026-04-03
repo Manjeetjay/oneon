@@ -1,43 +1,68 @@
-# Adaptive Browser
+# Oneon Browser 🧅
 
-Adaptive Browser is an Electron + React desktop browser shell with a floating AI customization bar and a Spring Boot backend seam for profiles, presets, and AI orchestration.
+Oneon is a privacy-focused, hardened desktop web browser engineered for absolute anonymity. It combines the power of Electron and Tor with custom security layers to prevent identity leaks and digital fingerprinting.
 
-## What is scaffolded
+![Oneon Logo](resources/icon.png)
 
-- Electron renderer shell with persistent `<webview>` tabs
-- Browser chrome: tab strip, address bar, nav controls, settings drawer
-- Floating command bar with quick actions, history, undo, and toast feedback
-- Non-destructive overlay runtime injected into pages via `executeJavaScript`
-- Spring Boot backend skeleton for auth, presets, history, user settings, and AI processing
+## 🛡️ Key Features
 
-## Local development
+- **Onion Mode:** Integrated Tor SOCKS5 proxy routing (`9050/9150`) with one-click activation.
+- **Session Vaporization:** Automatically flushes cookies, localStorage, and site cache whenever Onion mode is toggled to prevent cross-session tracking.
+- **WebRTC Protection:** Native lockdown of non-proxied UDP traffic to prevent hardware IP leaks.
+- **HTTPS Enforcement:** Global network interceptor upgrades all `http://` requests to `https://` automatically.
+- **Fingerprint Defense:** Built-in User-Agent spoofing masks your identity as a generic Chrome installation.
+- **AI Command Bar:** Integrated overlay for intelligent page interaction and browser control.
 
-```bash
-npm install
-npm run dev
-```
+## 🚀 Getting Started
 
-`npm run dev` now starts both:
+### Prerequisites
 
-- the Spring Boot backend on `http://localhost:8080`
-- the Electron + React desktop app
+- **Node.js:** v18 or later.
+- **Java JDK:** v17 or later (for the Spring Boot backend).
+- **Maven:** For building the Java component.
+- **Tor:** (Optional but Recommended) A local Tor daemon must be running for Onion mode to function correctly.
 
-## Individual commands
+### Installation
 
-```bash
-npm run dev:app
-npm run dev:backend
-```
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/YOUR_GITHUB/oneon.git
+   cd oneon
+   ```
 
-## Phase 1 commands available locally
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-- `focus mode`
-- `reading mode`
-- `dark mode`
-- `hide the sidebar`
-- `make text bigger`
-- `summarize this page`
-- `simplify this page`
-- `reset page`
+3. Start the development environment:
+   ```bash
+   npm run dev
+   ```
+   *This will concurrently start the React frontend, Electron main process, and Spring Boot backend.*
 
-`summarize` and `simplify` currently use placeholder overlays so the UI flow is already present while the Phase 2 Claude integration is wired in.
+## 📦 Production Deployment
+
+To bundle Oneon into a standalone `.exe` for Windows:
+1. Run the build command:
+   ```bash
+   npm run build
+   ```
+2. Follow the detailed [Production Guide](PRODUCTION_DEPLOYMENT.md) for packaging instructions.
+
+## 📜 Documentation
+
+- **[System Architecture](documentation.md):** Deep-dive into the browser's technical design.
+- **[Onion Protocol](documentation.md#onion-routing):** How we handle secure traffic routing.
+
+## 🤝 Contributing
+
+We welcome contributions! Please see our [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on how to get started.
+
+## ⚖️ License
+
+Oneon is released under the [MIT License](LICENSE).
+
+---
+
+*Built with ❤️ for a more private and secure web.*

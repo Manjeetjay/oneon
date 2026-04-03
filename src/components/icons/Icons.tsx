@@ -320,6 +320,69 @@ export const Type = ({ size, ...props }: IconProps) => (
     <line x1="12" y1="4" x2="12" y2="20" />
   </svg>
 );
+
+export const Mail = ({ size, ...props }: IconProps) => (
+  <svg {...defaults(size)} {...props}>
+    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+    <rect x="2" y="5" width="20" height="14" rx="2" />
+  </svg>
+);
+
+export const Github = ({ size, ...props }: IconProps) => (
+  <svg {...defaults(size)} {...props}>
+    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+    <path d="M9 18c-4.51 2-5-2-7-2" />
+  </svg>
+);
+
+export const Terminal = ({ size, ...props }: IconProps) => (
+  <svg {...defaults(size)} {...props}>
+    <polyline points="4 17 10 11 4 5" />
+    <line x1="12" y1="19" x2="20" y2="19" />
+  </svg>
+);
+
+export const Trophy = ({ size, ...props }: IconProps) => (
+  <svg {...defaults(size)} {...props}>
+    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+    <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+    <path d="M4 22h16" />
+    <path d="M10 14.66V17c0 .55.45 1 1 1h2c.55 0 1-.45 1-1v-2.34" />
+    <path d="M12 22v-4" />
+    <path d="M17 4H7v9a5 5 0 0 0 10 0V4Z" />
+  </svg>
+);
+
+export const Briefcase = ({ size, ...props }: IconProps) => (
+  <svg {...defaults(size)} {...props}>
+    <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+  </svg>
+);
+
+export const Cpu = ({ size, ...props }: IconProps) => (
+  <svg {...defaults(size)} {...props}>
+    <rect x="4" y="4" width="16" height="16" rx="2" />
+    <rect x="9" y="9" width="6" height="6" />
+    <path d="M15 2v2" />
+    <path d="M15 20v2" />
+    <path d="M2 15h2" />
+    <path d="M2 9h2" />
+    <path d="M20 15h2" />
+    <path d="M20 9h2" />
+    <path d="M9 2v2" />
+    <path d="M9 20v2" />
+  </svg>
+);
+
+export const BarChart = ({ size, ...props }: IconProps) => (
+  <svg {...defaults(size)} {...props}>
+    <line x1="12" y1="20" x2="12" y2="10" />
+    <line x1="18" y1="20" x2="18" y2="4" />
+    <line x1="6" y1="20" x2="6" y2="16" />
+  </svg>
+);
+
 export const OneonLogo = ({ size, ...props }: IconProps) => (
   <svg {...defaults(size)} viewBox="0 0 32 32" fill="none" stroke="none" {...props}>
     {/* Stylized layered onion */}

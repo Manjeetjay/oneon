@@ -14,20 +14,30 @@ import { useOverlayStore } from "@/store/overlayStore";
 import { useTabStore } from "@/store/tabStore";
 import { useUserStore } from "@/store/userStore";
 import { DEFAULT_HOME_URL, getHostname, isSensitiveUrl, normalizeUrl } from "@/utils/navigation";
-import { Layers, Settings } from "@/components/icons/Icons";
+import { 
+  BarChart, 
+  BookOpen, 
+  Briefcase, 
+  Cpu, 
+  Github, 
+  Layers, 
+  Mail, 
+  OneonLogo, 
+  Settings, 
+  Terminal, 
+  Trophy 
+} from "@/components/icons/Icons";
 
 const favorites = [
-  { label: "Mail", url: "https://mail.google.com", emoji: "📧" },
-  { label: "GitHub", url: "https://github.com", emoji: "🐙" },
-  { label: "LeetCode", url: "https://leetcode.com", emoji: "💻" },
-  { label: "Codeforces", url: "https://codeforces.com", emoji: "🏆" },
-  { label: "GeeksforGeeks", url: "https://www.geeksforgeeks.org", emoji: "📚" },
-  { label: "LinkedIn", url: "https://www.linkedin.com", emoji: "💼" },
-  { label: "ChatGPT", url: "https://chatgpt.com", emoji: "🤖" },
-  { label: "Analytics", url: "https://analytics.google.com", emoji: "📊" }
+  { label: "Mail", url: "https://mail.google.com", icon: Mail },
+  { label: "GitHub", url: "https://github.com", icon: Github },
+  { label: "LeetCode", url: "https://leetcode.com", icon: Terminal },
+  { label: "Codeforces", url: "https://codeforces.com", icon: Trophy },
+  { label: "GeeksforGeeks", url: "https://www.geeksforgeeks.org", icon: BookOpen },
+  { label: "LinkedIn", url: "https://www.linkedin.com", icon: Briefcase },
+  { label: "ChatGPT", url: "https://chatgpt.com", icon: Cpu },
+  { label: "Analytics", url: "https://analytics.google.com", icon: BarChart }
 ];
-
-import { OneonLogo } from "@/components/icons/Icons";
 
 const App = () => {
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -170,7 +180,7 @@ const App = () => {
                 onClick={() => navigate(favorite.url)}
                 type="button"
               >
-                <span className="text-[9px]">{favorite.emoji}</span>
+                <favorite.icon size={10} className="text-slate-500" />
                 <span>{favorite.label}</span>
               </button>
             ))}

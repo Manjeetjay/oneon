@@ -1,8 +1,16 @@
 {
   "name": "oneon",
   "version": "0.1.0",
-  "private": true,
-  "description": "Oneon MVP scaffold with Electron, React, and overlay-driven page customization.",
+  "license": "MIT",
+  "author": "Oneon Browser Contributors",
+  "description": "Oneon: A privacy-focused, hardened desktop browser with built-in Onion routing and WebRTC protection.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/oneon-browser/oneon"
+  },
+  "bugs": {
+    "url": "https://github.com/oneon-browser/oneon/issues"
+  },
   "main": "out/main/index.js",
   "scripts": {
     "dev": "concurrently -n backend,app -c yellow,cyan \"npm:dev:backend\" \"npm:dev:app\"",
