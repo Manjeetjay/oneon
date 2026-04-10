@@ -88,7 +88,7 @@ export interface BrowserWebviewElement extends HTMLElement {
   goBack: () => void;
   goForward: () => void;
   isLoading: () => boolean;
-  loadURL: (url: string) => void;
+  loadURL: (url: string) => Promise<void>;
   reload: () => void;
   stop: () => void;
 }
@@ -104,4 +104,5 @@ export interface AuthResponse {
   token: string;
   userId: string;
 }
+
 

@@ -1,4 +1,6 @@
 import { ipcMain, session, BrowserWindow } from "electron";
+import { isBackendHealthy } from "./backend-manager";
+import { isTorRunning } from "./tor-manager";
 
 let onionInterval: NodeJS.Timeout | null = null;
 const TOR_PROXY_RULE = "socks5://127.0.0.1:9050, socks5://127.0.0.1:9150";
@@ -14,6 +16,15 @@ export const registerIpcHandlers = (): void => {
       node: process.versions.node
     }
   }));
+
+  ipcMain.handle("app:get-layers-status", async () => {
+    const backendOk = await isBackendHealthy();
+    const torOk = await isTorRunning();
+    return {
+      backend: backendOk ? "connected" : "starting",
+      network: torOk ? "protected" : "direct"
+    };
+  });
 
   ipcMain.handle("app:toggle-onion-mode", async (_event, enabled: boolean) => {
     if (!originalUserAgent) {

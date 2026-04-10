@@ -1,7 +1,9 @@
-import { app, BrowserWindow, shell } from "electron";
+import { app, BrowserWindow, shell, session } from "electron";
 import { join } from "node:path";
 import { browserWindowOptions, isExternalNavigation } from "./browser-manager";
 import { registerIpcHandlers } from "./ipc-handlers";
+import { startBackend, stopBackend } from "./backend-manager";
+import { startTor, stopTor } from "./tor-manager";
 
 let mainWindow: BrowserWindow | null = null;
 
@@ -69,16 +71,17 @@ if (!hasSingleInstanceLock) {
   app.whenReady().then(async () => {
     registerIpcHandlers();
     
-    import("electron").then(({ session }) => {
-      session.defaultSession.webRequest.onBeforeRequest((details, callback) => {
-        if (details.url.startsWith("http://") && !details.url.includes("localhost")) {
-          // Secure traffic everywhere: Upgrade insecure requests to HTTPS automatically
-          callback({ redirectURL: details.url.replace(/^http:/, "https:") });
-        } else {
-          callback({});
-        }
-      });
+    session.defaultSession.webRequest.onBeforeRequest((details, callback) => {
+      if (details.url.startsWith("http://") && !details.url.includes("localhost")) {
+        // Secure traffic everywhere: Upgrade insecure requests to HTTPS automatically
+        callback({ redirectURL: details.url.replace(/^http:/, "https:") });
+      } else {
+        callback({});
+      }
     });
+
+    void startBackend();
+    void startTor();
 
     await createWindow();
 
@@ -97,4 +100,9 @@ app.on("window-all-closed", () => {
   if (process.platform !== "darwin") {
     app.quit();
   }
+});
+
+app.on("will-quit", () => {
+  stopBackend();
+  stopTor();
 });

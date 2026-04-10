@@ -14,6 +14,14 @@ interface UserStore {
   logout: () => void;
 }
 
+interface PersistedUserState {
+  email: string | null;
+  token: string | null;
+  isAuthenticated: boolean;
+  guestMode: boolean;
+  settings: UserSettings;
+}
+
 const defaultSettings: UserSettings = {
   defaultMode: "normal",
   colorScheme: "system",
@@ -23,22 +31,61 @@ const defaultSettings: UserSettings = {
   onionMode: false
 };
 
-const getPersistedState = () => {
+const baseState: PersistedUserState = {
+  email: null,
+  token: null,
+  isAuthenticated: false,
+  guestMode: false,
+  settings: defaultSettings
+};
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null;
+
+const sanitizeSettings = (value: unknown): UserSettings => {
+  if (!isRecord(value)) {
+    return defaultSettings;
+  }
+
+  return {
+    defaultMode:
+      value.defaultMode === "focus" || value.defaultMode === "reading"
+        ? value.defaultMode
+        : "normal",
+    colorScheme:
+      value.colorScheme === "light" || value.colorScheme === "dark"
+        ? value.colorScheme
+        : "system",
+    fontSize: typeof value.fontSize === "number" ? value.fontSize : defaultSettings.fontSize,
+    commandBarHotkey:
+      typeof value.commandBarHotkey === "string"
+        ? value.commandBarHotkey
+        : defaultSettings.commandBarHotkey,
+    syncEnabled: typeof value.syncEnabled === "boolean" ? value.syncEnabled : false,
+    onionMode: typeof value.onionMode === "boolean" ? value.onionMode : false
+  };
+};
+
+const getPersistedState = (): PersistedUserState => {
   try {
     const saved = localStorage.getItem("userStore");
     if (saved) {
-      return JSON.parse(saved);
+      const parsed = JSON.parse(saved);
+      if (isRecord(parsed)) {
+        return {
+          email: typeof parsed.email === "string" ? parsed.email : null,
+          token: typeof parsed.token === "string" ? parsed.token : null,
+          isAuthenticated: parsed.isAuthenticated === true,
+          guestMode: parsed.guestMode === true,
+          settings: sanitizeSettings(parsed.settings)
+        };
+      }
     }
-  } catch (e) {
+  } catch {
     // ignore
   }
-  return {
-    email: null,
-    token: null,
-    isAuthenticated: false,
-    guestMode: false,
-    settings: defaultSettings
-  };
+
+  return baseState;
 };
 
 export const useUserStore = create<UserStore>((set) => ({
@@ -74,13 +121,11 @@ export const useUserStore = create<UserStore>((set) => ({
   }
 }));
 
-const updatePersistedState = (patch: any) => {
+const updatePersistedState = (patch: Partial<PersistedUserState>) => {
   try {
-    const saved = localStorage.getItem("userStore");
-    const parsed = saved ? JSON.parse(saved) : {};
+    const parsed = getPersistedState();
     localStorage.setItem("userStore", JSON.stringify({ ...parsed, ...patch }));
-  } catch (e) {
+  } catch {
     // ignore
   }
 };
-
